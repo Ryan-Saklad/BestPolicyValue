@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BestPolicyValue.Main.menu_value_eq_policy_sup",
+    "BestPolicyValue.Main.optimal_menu_design",
+    "BestPolicyValue.Main.row_design_bounds",
+    "BestPolicyValue.Main.menu_subset_optimum",
+    "BestPolicyValue.Main.menu_allocation_bounds",
+    "BestPolicyValue.Main.menu_allocation_sharp",
+    "BestPolicyValue.Main.menu_prefix_failure",
+    "BestPolicyValue.Main.menu_subset_risk",
+    "BestPolicyValue.Main.menu_rank_risk",
+    "BestPolicyValue.Main.missing_set_risk"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

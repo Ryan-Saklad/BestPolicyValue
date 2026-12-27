@@ -1,0 +1,20 @@
+name = "best_policy_value"
+version = "0.1.0"
+description = "Minimax fixed-design logging laws, finite subset and scalar-balance allocations, rank-based risk bounds, and missing-action limits for estimating the optimal contextual policy value"
+keywords = ["optimal policy value", "experimental design", "minimax estimation", "logging policy", "moment matching", "partial identification"]
+license = "Apache-2.0"
+defaultTargets = ["BestPolicyValue", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BestPolicyValue"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

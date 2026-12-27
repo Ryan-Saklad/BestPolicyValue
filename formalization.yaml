@@ -1,0 +1,292 @@
+version: v0.4
+
+project:
+  name: "Designing a Log to Estimate the Value of the Best Policy"
+  description: >-
+    A trial designer chooses a fixed joint logging distribution over d finite contexts with
+    unequal action menu sizes k_x before collecting n independent records with arbitrary outcome
+    distributions on [0, 1], aiming to estimate the single scalar optimal policy value
+    V = ∑ q_x max_a E[Y | x, a] for a known target population q. We formalize a scalar-balance
+    design rule allocating context mass proportional to min(q_x, t (q_x² k_x (1 + log k_x))^(1/3))
+    with uniform action sampling within each context, proving a finite-sample minimax risk upper
+    bound of 36 B² for all menus and a matching wide-menu lower bound ρ (23 B / 27)² / 400 over
+    all i.i.d. logging designs and randomized estimators (Theorem 1). We establish an exact
+    finite subset characterization of the capped exposure objective W(m) with an equal-menu prefix
+    reduction, a sharp 27/23 approximation factor for the scalar balance rule (Theorem 3), a
+    two-context four-record counterexample to prefix search with unequal menus (Example 4),
+    row-level and subset-cost minimax risk sandwiches (Eqs. (6) and (9)), rank-based fixed-log
+    risk bounds for arbitrary sorted cell probabilities (Theorem 5), and a hidden-set floor with
+    exact limiting minimax risk q[E₀]² / 4 under unobserved actions (Theorem 7).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.ST, stat.ML, math.OC, stat.ME]
+  msc2020: [62C20, 62K05, 62G05]
+
+sources:
+  - title: "Designing a Log to Estimate the Value of the Best Policy"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical results and Lean 4 formalization establishing the policy-supremum
+      identity (Eq. (1)), minimax fixed-design bounds for the scalar-balance logging law
+      (Theorem 1), row-level design bounds (Eq. (6)), exact finite subset minimization, equal-menu
+      prefix scan, and sharp 27/23 scalar-balance approximation (Theorem 3), unequal-menu prefix
+      counterexample (Example 4), subset-cost minimax risk bounds (Eq. (9)), rank-based fixed-log
+      bounds (Theorem 5), and the hidden-set floor and missing-action limiting risk (Theorem 7).
+  - title: "The cost of per-task audit caps for estimating pass@k"
+    authors:
+      - K. Gill
+      - B. Kim
+      - B. Bu
+      - E. Bu
+    id: "Zenodo preprint, doi:10.5281/zenodo.25402800, December 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 1 and Appendix A establish noisy-verification moment-matching lower bounds that
+      imply the uniform-design policy-value lower rate as d and K grow with (log d)^3 =
+      O(K^(1−ρ)) for fixed 0 < ρ < 1 via Poisson score simulation (Appendix A of this manuscript).
+      Their argument also motivates the rowwise replacement strategy.
+  - title: "CausalSmith: A formally grounded, self-improving agentic framework for automated research in causal inference"
+    authors:
+      - Jiyuan Tan
+      - Vasilis Syrgkanis
+    id: "arXiv:2607.22511, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Describes the framework that produced the CausalSmith working papers and archived research records."
+  - title: "Joint minimax risk for optimal value with growing treatment menus and sparse groups"
+    authors:
+      - CausalSmith
+    id: "CausalSmith run stat_manyarm_optimal_value_joint_frontier_v1, 9 September 2026 (Hugging Face jytan12/causalsmith-runs, revision e81c31b)"
+    type: other
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Poses the growing-menu optimal-value estimation problem, develops moment-mixture likelihood
+      kernels, and identifies the Boolean OR approximate-degree obstruction via Špalek.
+  - title: "Minimax estimation of the optimal personalized value with many discrete treatments"
+    authors:
+      - CausalSmith
+    id: "CausalSmith run stat_manyarm_discrete_optvalue_frontier_v1, 29 September 2026 (Hugging Face jytan12/causalsmith-runs, revision e81c31b)"
+    type: other
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Develops hidden-winner and two-contrast moment-matching lower bounds and split-sample upper
+      bounds for the uniform multi-treatment optimal-value problem.
+  - title: "Minimax-regret sample selection in randomized experiments"
+    authors:
+      - Yuchen Hu
+      - Henry Zhu
+      - Emma Brunskill
+      - Stefan Wager
+    id: "ACM EC 2024 (doi:10.1145/3670865.3673458; arXiv:2403.01386v2)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Direct antecedent for the untruncated two-thirds power allocation minimizing a weighted sum
+      of inverse square roots (Theorem 2.1 and Lemma 2.3).
+  - title: "Active context selection improves simple regret in contextual bandits"
+    authors:
+      - Mohammad Shahverdikondori
+      - Jalal Etesami
+      - Negar Kiyavash
+    id: "arXiv:2605.20040, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Direct antecedent for the population two-thirds power allocation in active context selection
+      with equal arm counts (Lemmas 3.1-3.3).
+  - title: "On the optimality of batch policy optimization algorithms"
+    authors:
+      - Chenjun Xiao
+      - Yifan Wu
+      - Jincheng Mei
+      - Bo Dai
+      - Tor Lattimore
+      - Lihong Li
+      - Csaba Szepesvári
+      - Dale Schuurmans
+    id: "ICML 2021, PMLR 139:11362-11371 (arXiv:2104.02293)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 1 establishes the single-row sorted-count rank scale max_j √(max(1, log j) / n_j)
+      for fixed-count batch policy optimization.
+  - title: "Toward minimax off-policy value estimation"
+    authors:
+      - Lihong Li
+      - Rémi Munos
+      - Csaba Szepesvári
+    id: "AISTATS 2015, PMLR 38:608-616"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 1 supplies the missing-subset lower bound adapted to the optimal policy value in
+      Theorem 7.
+  - title: "Testing composite hypotheses, Hermite polynomials and optimal estimation of a nonsmooth functional"
+    authors:
+      - T. Tony Cai
+      - Mark G. Low
+    id: "Annals of Statistics 39:1012-1041, 2011 (doi:10.1214/10-AOS849)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 2 supplies the likelihood second-moment comparison of prior bias averages underlying
+      Lemma 8.
+  - title: "Chebyshev polynomials, moment matching, and optimal estimation of the unseen"
+    authors:
+      - Yihong Wu
+      - Pengkun Yang
+    id: "Annals of Statistics 47:857-883, 2019 (doi:10.1214/17-AOS1665)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Develops Chebyshev moment-matching priors and mass-at-zero duality for discrete functional
+      estimation.
+  - title: "Local Glivenko-Cantelli"
+    authors:
+      - Doron Cohen
+      - Aryeh Kontorovich
+    id: "COLT 2023, PMLR 195 (arXiv:2209.04054v4)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Lemmas 9-10 provide heterogeneous sub-Gaussian/sub-gamma maximal inequalities related to the
+      rank-based upper bound in Section 5.
+  - title: "Off-policy evaluation beyond overlap: Sharp partial identification under smoothness"
+    authors:
+      - Samir Khan
+      - Martin Saveski
+      - Johan Ugander
+    id: "ICML 2024, PMLR 235 (arXiv:2305.11812)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Section 3.1 connects unsupported action mass to bounded-response partial identification
+      intervals (following Manski 1990).
+
+related_formalizations:
+  - id: "https://github.com/troyjlee/approx-degree-or/tree/8bb66b9395af1094839a95ad1e4eb2a5994fd633"
+    relationship: independent
+    note: >-
+      Public Lean 4 formalization by Troy Lee (doi:10.5281/zenodo.25090902) of polynomial
+      approximation and dual witnesses for Boolean OR. No external Lean code is imported, adapted,
+      or vendored here; Challenge.lean imports only Mathlib.
+
+status:
+  scope: >-
+    Challenge.lean states all ten principal theorems in Mathlib-only Lean 4: policy-supremum
+    equivalence (Eq. (1)), scalar-balance fixed-design bounds (Theorem 1), row-level design bounds
+    (Eq. (6)), finite subset minimization and equal-menu prefix scan (Theorem 3, Eq. (7)), scalar
+    balance uniqueness and 27/23 approximation (Theorem 3, Eqs. (2), (8)), exact 27/23 sharpness
+    (Theorem 3), unequal-menu prefix counterexample (Example 4), subset-cost minimax risk sandwich
+    (Eq. (9)), sorted-rank fixed-log risk bounds (Theorem 5, Eqs. (12)-(13)), and missing-action
+    floor, limit, and exact 1/4 regime (Theorem 7).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    Challenge.lean uses zero-indexed `Fin` types (shifting action ranks by `+ 1` inside logarithms)
+    and represents randomized estimators, response kernels on `[0, 1]`, and squared risk via
+    Mathlib Markov kernels and extended nonnegative (`ℝ≥0∞`) integrals so estimators of infinite
+    risk are handled natively. The accompanying library's signed-weight lemma uses a Hahn-Banach convex
+    separation proof (`exists_signed_weights`) rather than the manuscript's elementary Chebyshev
+    interpolation proof (Lemma 9); all theorem conclusions match the manuscript faithfully. The
+    asymptotic illustrations (Examples 2 and 6) and Poisson-channel transfer (Appendix A) are
+    paper-only arguments.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: BestPolicyValue.Main
+  statements:
+    - source: "Eq. (1) (Policy-supremum representation)"
+      lean: BestPolicyValue.Main.menu_value_eq_policy_sup
+      module: Solution
+      status: proved
+      note: "Target-weighted sum of row maxima equals the supremum over all deterministic contextual policies."
+    - source: "Theorem 1 (Choice of logging law)"
+      lean: BestPolicyValue.Main.optimal_menu_design
+      module: Solution
+      status: proved
+      note: "Unique balance scale t > 0, explicit uniform-within-row design with a measurable deterministic estimator achieving 36 (n t³)², and wide-menu lower bound ρ (23/27 · n t³)² / 400 over all fixed designs."
+    - source: "Eq. (6) (Row-level design bounds)"
+      lean: BestPolicyValue.Main.row_design_bounds
+      module: Solution
+      status: proved
+      note: "Uniform-within-row sampling admits a measurable deterministic estimator achieving 36 W(m)² for every menu, and every fixed design incurs wide-menu binary-outcome risk at least ρ W(m)² / 400."
+    - source: "Theorem 3, Eq. (7) (Finite subset optimum and equal-menu prefix scan)"
+      lean: BestPolicyValue.Main.menu_subset_optimum
+      module: Solution
+      status: proved
+      note: "Simplex infimum of W(m) equals the finite subset minimum D, attained by load-proportional mass on an optimal subset, reducing to d + 1 prefixes for equal menus."
+    - source: "Theorem 3, Eqs. (2) and (8) (Balance uniqueness and 27/23 approximation)"
+      lean: BestPolicyValue.Main.menu_allocation_bounds
+      module: Solution
+      status: proved
+      note: "Unique positive root t of n t³ = ∑ min(q_x, t ℓ_x) yields a feasible context distribution satisfying (23/27) B ≤ D ≤ W(m*) ≤ B."
+    - source: "Theorem 3 (Sharpness of 27/23 ratio)"
+      lean: BestPolicyValue.Main.menu_allocation_sharp
+      module: Solution
+      status: proved
+      note: "Nine-record two-context instance with k = (1, 6), q = (8/13, 5/13) attaining W(m*) = (27/23) D with D > 0."
+    - source: "Example 4 (Why menu sizes matter for the prefix search)"
+      lean: BestPolicyValue.Main.menu_prefix_failure
+      module: Solution
+      status: proved
+      note: "Four-record two-context instance k = (2, 1), q = (4/5, 1/5) where q and q/A decrease strictly yet {1} is the unique optimal subset of cost 9/10."
+    - source: "Eq. (9) (Subset-cost minimax risk sandwich)"
+      lean: BestPolicyValue.Main.menu_subset_risk
+      module: Solution
+      status: proved
+      note: "Explicit uniform-within-row logging law per subset S achieving 36 menuSubsetCost² and optimal risk sandwich ρ D² / 400 ≤ R_n^*(q) ≤ 36 D²."
+    - source: "Theorem 5, Eqs. (12)-(13) (Unequal logging probabilities)"
+      lean: BestPolicyValue.Main.menu_rank_risk
+      module: Solution
+      status: proved
+      note: "Sorted fixed-log minimax risk sandwich between (∑ q_x s_x)² / 100 and (∑ q_x min(1/2, 6 r_x))², plus the ρ/200 lower bound on any qualifying WideMenu subset S."
+    - source: "Theorem 7 (The cost of missing a set)"
+      lean: BestPolicyValue.Main.missing_set_risk
+      module: Solution
+      status: proved
+      note: "Hidden-set floor q[E]² (1 - p(E))^n / 4 ≤ R_n(p, q), fixed-design limit R_n(p, q) → q[E₀]² / 4 as n → ∞, and exact risk 1/4 when n = 0 or q[E₀] = 1."
